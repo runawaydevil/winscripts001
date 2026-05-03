@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.Python
+.venv/
+venv/
+env/
+.env
+.env.local
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Saídas do listar_softwares.py (*.xlsx na pasta do hostname)
+Software Listing/**/*.xlsx
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Editor / IDE (opcional: remova as linhas que quiser versionar)
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs e temporários locais (se copiar artefatos para o repo)
+*.log
+
+# Backup de registro / exportações manuais
+*.reg.bak

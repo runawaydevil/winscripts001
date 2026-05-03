@@ -1,0 +1,63 @@
+INTERNET FALLBACK:
+
+Como usar
+
+Abra PowerShell como Administrador, vá até a pasta do script e rode primeiro sem aplicar:
+
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+Unblock-File .\Set-NetworkFallback.ps1
+.\Set-NetworkFallback.ps1
+
+Se a simulação estiver correta:
+
+.\Set-NetworkFallback.ps1 -Apply
+
+Para listar os adaptadores e métricas atuais:
+
+.\Set-NetworkFallback.ps1 -ListOnly
+
+Se algum PC tiver nomes diferentes ou múltiplos adaptadores, rode assim:
+
+.\Set-NetworkFallback.ps1 -EthernetAlias "Ethernet" -WifiAlias "Wi-Fi" -Apply
+
+Para desfazer usando o backup mais recente:
+
+.\Set-NetworkFallback.ps1 -RestoreLatestBackup -Apply
+
+Ou para simplesmente voltar para métrica automática do Windows:
+
+.\Set-NetworkFallback.ps1 -RestoreAutomatic -Apply
+
+-------------------------------------------
+2NETs
+
+Como rodar
+
+Abra PowerShell como Administrador na pasta onde salvou o arquivo.
+
+Primeiro rode em modo relatório:
+
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
+.\DualNetworkFix.ps1 -ReportOnly
+
+Depois rode aplicando de verdade:
+
+.\DualNetworkFix.ps1 -InternetAlias "Wi-Fi" -HomeAlias "Ethernet" -RestartAdapters
+
+Se os nomes forem diferentes, veja com:
+
+Get-NetAdapter | Format-Table Name, Status, ifIndex, InterfaceDescription
+
+Aí substitua "Wi-Fi" e "Ethernet" pelos nomes reais.
+
+O que ele tenta deixar assim
+Wi-Fi / internet:
+192.168.1.x
+gateway permitido
+métrica baixa
+
+Cabo / rede interna:
+192.168.50.x
+sem rota padrão
+métrica alta
+IgnoreDefaultRoutes ligado
